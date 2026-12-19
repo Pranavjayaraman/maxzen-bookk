@@ -38,3 +38,25 @@ This report covers the requested Purchase Orders and Recurring Invoices work, th
 - `End after occurrences` for recurring invoices is required by the task but not shown before the recurring-invoice recording ends.
 - PDF editor industry options and the four seeded template names/configurations come from the written task, not an opened template-editor state in the videos.
 - The template editor's sample preview uses neutral sample content; no real tenant data from source videos is copied.
+
+## Recurring Bills video coverage (Screen Recording 2026-12-19 152238.mp4)
+
+| ID | Implemented | File | Note |
+|---|---|---|---|
+| RBV-001 | Yes | `public/recurring-bills-video.js`, `.css` | All Recurring Bills list, video empty state, lifecycle summary, create and import actions. |
+| RBV-002 | Partial | `public/recurring-bills-video.js` | Built-in view list, favorites and local custom views; favorite star state is local to this browser. |
+| RBV-003 | Partial | `public/recurring-bills-video.js` | Criteria, columns and visibility choices are available; only criteria and visibility choice labels persist locally, no user/role permissions exist. |
+| RBV-004 | Yes | `public/recurring-bills-video.js` | Sort, Import, Export submenu and Refresh List. |
+| RBV-005 | Partial | `public/recurring-bills-video.js` | Export modal, all/current view, date range, CSV/XLS/XLSX selectors and PII/password controls. CSV and XLSX downloads work; XLS and password-protected export are unavailable in the current offline helpers. |
+| RBV-006 | Partial | `public/recurring-bills-video.js` | Configure → Map Fields → Preview, sample CSV, UTF encoding selector and row errors. CSV/TSV/XLSX parsing is supported; binary legacy XLS parsing is unavailable without a compatible installed reader. |
+| RBV-007 | Yes | `public/recurring-bills-video.js` | Full-page form, searchable vendor picker, New Vendor action and Location selector. |
+| RBV-008 | Partial | `public/recurring-bills-video.js`, shared Bill controls | Delivery address modes, destination editor, and reusable GST details editor. Delivery address is entered in a textarea; saved-address options depend on available party data. |
+| RBV-009 | Yes | `public/recurring-bills-video.js` | Schedule list, start/end dates, default Never Expires, profile name and payment terms. |
+| RBV-010 | Yes | `public/recurring-bills-video.js` | Existing terms plus New Payment Term modal, saved through the existing endpoint. |
+| RBV-011 | Partial | `public/recurring-bills-video.js` | Reverse-charge, warehouse, selection and tax-level controls persist in the profile template. Some organization-specific choices were not legible in the video. |
+| RBV-012 | Yes | `public/recurring-bills-video.js`, `public/bills-module.js`, `public/bills-enhancements.js` | Bill line editor, account/item/customer pickers, bulk items, landed-cost row, add/remove lines and GST selectors reuse shared Bill logic. |
+| RBV-013 | Partial | `public/recurring-bills-video.js`, `public/bills-module.js` | Discount, TDS/TCS selection, round-off and total calculation. Video-specific GST split behavior remains the same as existing Bill totals. |
+| RBV-014 | Yes | `public/recurring-bills-video.js` | Notes text and fixed Save/Cancel footer. |
+| RBV-015 | Partial | `public/recurring-bills-video.js` | Dropdowns and dialogs are wired; options based on real organization data come from local database setup and were not copied from the recording. |
+
+**ASSUMED:** recurring profiles retain video-only form fields in the existing `template_json` column, avoiding a database migration. User/role view sharing, encrypted export, and legacy `.xls` support are not provided by this offline build.
