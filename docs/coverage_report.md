@@ -7,15 +7,15 @@ This report covers the requested Purchase Orders and Recurring Invoices work, th
 | PO-L01 | Yes | `public/purchase-orders-module.js` | List, search, status views, selection and sorting; default `All Purchase Orders` view now includes all records. |
 | PO-L02 | Yes | `public/purchase-orders-module.js` | Date, Location, Purchase Order#, Reference#, Vendor, Status, Billed Status, Amount. |
 | PO-V01 | Partial | `public/purchase-orders-module.js` | Video status choices exist; favorite stars and persisted custom views are incomplete. |
-| PO-V02 | No | `public/purchase-orders-module.js` | New View still needs a criteria builder and persistence. |
+| PO-V02 | Partial | `public/purchase-orders-module.js` | New View saves a filter, column set and visibility locally. Multiple criteria, Add Criterion, and account/user sharing remain. |
 | PO-V03 | Yes | `public/purchase-orders-module.js`, `public/purchase-orders-module.css` | Columns can be shown/hidden, persist locally, and be resized in the table header. |
-| PO-V04 | No | `public/purchase-orders-module.js` | Shared visibility options and save/cancel builder are not implemented. |
+| PO-V04 | Partial | `public/purchase-orders-module.js` | Save/Cancel and visibility choices are present; selected-user/role permissions are not connected. |
 | PO-M01 | Yes | `public/purchase-orders-module.js` | Sort fields and ascending/descending arrow. |
 | PO-M02 | Partial | `public/purchase-orders-module.js` | Export works as CSV; import mapping, preferences and custom fields are placeholders. |
 | PO-E01 | Partial | `public/purchase-orders-module.js` | Export is limited to the current CSV shape; module selector is not present. |
 | PO-E02 | No | `public/purchase-orders-module.js` | Export scope/template/decimal options are not implemented. |
 | PO-E03 | No | `public/purchase-orders-module.js` | PII/password protection and row-limit UI are not implemented. |
-| PO-F01 | Partial | `public/purchase-orders-module.js`, `purchases-api.js`, `migrations/024_purchase_order_video_fields.sql` | Vendor, address recipient, GST, dates, terms, shipment preference, warehouse, account, lines, withholding, totals, notes, attachments and template selection exist. Several video interactions remain simplified: creatable shipment preference, advanced vendor/customer search, number-series popup, payment-term modal, bulk item modal, and full error banners. |
+| PO-F01 | Partial | `public/purchase-orders-module.js`, `purchases-api.js`, `migrations/024_purchase_order_video_fields.sql` | Vendor, address recipient, GST, dates, terms, shipment preference, warehouse, grouped account picker with New Account modal, lines, withholding, totals, notes, attachments and template selection exist. Creatable shipment preference, advanced vendor/customer search, number-series popup, bulk item modal, and full error banners remain simplified. |
 | PO-D01 | Partial | `public/purchase-orders-module.js` | Split view, status actions, activity, comments, attachments, related documents and PDF/Print are present; exact status transitions and full PDF layout need visual validation. |
 | PO-STOCK | Yes | `purchases-api.js` | Saving a Purchase Order does not change stock on hand. |
 | RI-L01 | Partial | `public/recurring-invoices-module.js` | List, view, search, actions and columns exist; compare every option with the full frame inventory before marking complete. |
