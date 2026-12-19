@@ -15,6 +15,7 @@ ALTER TABLE purchase_orders ADD COLUMN tds_amount REAL NOT NULL DEFAULT 0;
 ALTER TABLE purchase_orders ADD COLUMN tcs_amount REAL NOT NULL DEFAULT 0;
 ALTER TABLE purchase_orders ADD COLUMN adjustment_label TEXT NOT NULL DEFAULT 'Adjustment';
 ALTER TABLE purchase_orders ADD COLUMN adjustment_amount REAL NOT NULL DEFAULT 0;
+ALTER TABLE purchase_orders ADD COLUMN pdf_template TEXT NOT NULL DEFAULT 'Standard Template';
 ALTER TABLE purchase_lines ADD COLUMN account_id INTEGER REFERENCES accounts(id);
 CREATE TABLE IF NOT EXISTS purchase_order_comments (
   id INTEGER PRIMARY KEY,

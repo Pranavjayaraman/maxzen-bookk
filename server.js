@@ -7,6 +7,7 @@ const { handleQuotesApi } = require('./quotes-api');
 const { handleSalesOrdersApi } = require('./sales-orders-api');
 const { handleInvoicesApi } = require('./invoices-api');
 const { handleRecurringInvoicesApi } = require('./recurring-invoices-api');
+const { handlePdfTemplatesApi } = require('./pdf-templates-api');
 const { handleRetainerInvoicesApi } = require('./retainer-invoices-api');
 const { handleDeliveryChallansApi } = require('./delivery-challans-api');
 const { handlePurchasesApi } = require('./purchases-api');
@@ -22,6 +23,7 @@ const server = http.createServer((req, res) => {
   if (req.url.startsWith('/api/purchase-orders') || req.url.startsWith('/api/purchase-receives') || req.url.startsWith('/api/bills') || req.url.startsWith('/api/expenses') || req.url.startsWith('/api/recurring-expenses') || req.url.startsWith('/api/vendor-credits') || req.url.startsWith('/api/payments-made')) return handlePurchasesApi(req, res);
   if (req.url.startsWith('/api/retainer-invoices')) return handleRetainerInvoicesApi(req, res);
   if (req.url.startsWith('/api/recurring-invoices') || req.url.startsWith('/api/recurring-invoice-settings')) return handleRecurringInvoicesApi(req, res);
+  if (req.url.startsWith('/api/pdf-templates') || req.url.startsWith('/api/organization-profile')) return handlePdfTemplatesApi(req, res);
   if (req.url.startsWith('/api/invoices') || req.url.startsWith('/api/invoice-')) return handleInvoicesApi(req, res);
   if (req.url.startsWith('/api/sales-orders') || req.url.startsWith('/api/sales-order-') || req.url.startsWith('/api/locations') || req.url.startsWith('/api/delivery-methods')) return handleSalesOrdersApi(req, res);
   if (req.url.startsWith('/api/quotes') || req.url.startsWith('/api/quote-') || req.url.startsWith('/api/salespersons')) return handleQuotesApi(req, res);
