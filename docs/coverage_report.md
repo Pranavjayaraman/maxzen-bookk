@@ -8,7 +8,7 @@ This report covers the requested Purchase Orders and Recurring Invoices work, th
 | PO-L02 | Yes | `public/purchase-orders-module.js` | Date, Location, Purchase Order#, Reference#, Vendor, Status, Billed Status, Amount. |
 | PO-V01 | Partial | `public/purchase-orders-module.js` | Video status choices exist; favorite stars and persisted custom views are incomplete. |
 | PO-V02 | No | `public/purchase-orders-module.js` | New View still needs a criteria builder and persistence. |
-| PO-V03 | Partial | `public/purchase-orders-module.js` | Visible columns are present; configurable/resizable columns are incomplete. |
+| PO-V03 | Yes | `public/purchase-orders-module.js`, `public/purchase-orders-module.css` | Columns can be shown/hidden, persist locally, and be resized in the table header. |
 | PO-V04 | No | `public/purchase-orders-module.js` | Shared visibility options and save/cancel builder are not implemented. |
 | PO-M01 | Yes | `public/purchase-orders-module.js` | Sort fields and ascending/descending arrow. |
 | PO-M02 | Partial | `public/purchase-orders-module.js` | Export works as CSV; import mapping, preferences and custom fields are placeholders. |
