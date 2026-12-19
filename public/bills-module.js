@@ -5,6 +5,24 @@ const bmMoney=v=>'₹'+Number(v||0).toLocaleString('en-IN',{minimumFractionDigit
 const bmDate=v=>v?new Date(`${String(v).slice(0,10)}T00:00:00`).toLocaleDateString('en-GB'):'—';
 async function bmApi(path,options={}){const r=await fetch('/api/'+path,{headers:{'Content-Type':'application/json'},...options}),d=await r.json();if(!r.ok)throw Error(d.error||'Bill request failed');return d}
 async function bmLoad(){if(bmBusy)return;bmBusy=true;try{const [rows,boot,orders,vendors,numberSeries]=await Promise.all([bmApi('bills'),bmApi('purchase-bootstrap'),bmApi('purchase-orders'),bmApi('vendors'),bmApi('purchase-settings?module=bills')]);bmRows=rows;bmBoot=boot;bmBoot.orders=orders;bmBoot.vendors=vendors;bmBoot.numberSeries=numberSeries;if(page==='bills'){bmMode==='list'?bmDrawList():bmMode==='detail'?bmDrawDetail():bmMode==='form'?bmDrawForm():bmMode==='payment'?bmDrawPayment():bmDrawList()}}catch(e){document.getElementById('main').innerHTML=`<div class="bill-app"><h2>Bills unavailable</h2><p>${bmEsc(e.message)}</p><button class="button" onclick="bmLoad()">Retry</button></div>`}finally{bmBusy=false}}
+function bmOutside(event){
+  if(event.target.closest('.bill-menu-wrap,.bill-actions,.bill-menu'))return;
+  if(bmOpenMenu){bmOpenMenu='';if(page==='bills'&&bmMode==='list')bmDrawList()}
+}
+
+function bmDrawCalendar(){
+  bmMode='calendar';
+  const year=bmCalendarDate.getFullYear(),month=bmCalendarDate.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),today=new Date().toISOString().slice(0,10),byDay=new Map();
+  for(const bill of bmRows){const date=String(bill.bill_date||'').slice(0,10);if(!date.startsWith(`${year}-${String(month+1).padStart(2,'0')}-`))continue;const day=Number(date.slice(8,10));if(!byDay.has(day))byDay.set(day,[]);byDay.get(day).push(bill)}
+  const cells=Array.from({length:offset},()=>'<div class="bill-day bill-day-empty"></div>');
+  for(let day=1;day<=days;day++){const date=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,bills=byDay.get(day)||[];cells.push(`<div class="bill-day ${date===today?'today':''}"><span>${day}</span>${bills.map(b=>`<button class="bill-calendar-entry" data-bm-open="${b.id}">${bmEsc(b.bill_number)} · ${bmEsc(b.vendor?.display_name||'')}</button>`).join('')}</div>`)}
+  document.getElementById('main').innerHTML=`<div class="bill-app"><div class="bill-head"><div><button class="button secondary" data-bm-calendar-list>← List View</button><h1 style="display:inline-block;margin-left:14px">Bills Summary</h1></div><div class="bill-actions"><button class="button secondary" data-bm-month="prev">‹</button><b>${bmCalendarDate.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="button secondary" data-bm-month="next">›</button><button class="button primary" data-bm-new>＋ New Bill</button></div></div><div class="bill-calendar"><div class="bill-month-grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="bill-day bill-weekday">${d}</div>`).join('')}${cells.join('')}</div></div></div>`;
+  document.querySelector('[data-bm-calendar-list]').onclick=()=>{bmMode='list';bmDrawList()};
+  document.querySelector('[data-bm-month="prev"]').onclick=()=>{bmCalendarDate=new Date(year,month-1,1);bmDrawCalendar()};
+  document.querySelector('[data-bm-month="next"]').onclick=()=>{bmCalendarDate=new Date(year,month+1,1);bmDrawCalendar()};
+  document.querySelector('[data-bm-new]').onclick=()=>bmNew();
+  document.querySelectorAll('[data-bm-open]').forEach(button=>button.onclick=()=>bmOpen(Number(button.dataset.bmOpen)));
+}
 function bmToast(t){const old=document.querySelector('.bill-toast');old?.remove();const el=document.createElement('div');el.className='bill-toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),2500)}
 const bmViews=['All Bills','Draft','Pending Approval','Open','Overdue','Unpaid','Partially Paid','Paid','Void'];
 function bmStatus(x){if(x.status==='open'&&x.due_date&&x.due_date<new Date().toISOString().slice(0,10)&&Number(x.balance_due)>0)return'overdue';return x.status||'draft'}
