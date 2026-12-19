@@ -1,5 +1,21 @@
-.bill-option-search{display:block;width:100%;min-width:0;height:27px;margin:0 0 3px;padding:4px 7px;border:1px solid #d8e0ea;border-radius:4px;background:#fff;color:#26364b;font:11px Arial,sans-serif}
-.bill-lines td .bill-option-search{height:24px;padding:3px 5px;font-size:10px}
+.bill-picker{position:relative;width:100%;min-width:0}
+.bill-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:35px;padding:7px 9px;border:1px solid #d8e0ea;border-radius:5px;background:#fff;color:#26364b;text-align:left;font:inherit;cursor:pointer}
+.bill-picker-trigger.is-placeholder{color:#7b899c}
+.bill-picker-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:35;min-width:220px;max-height:300px;padding:7px;background:#fff;border:1px solid #dce3ec;border-radius:6px;box-shadow:0 8px 24px #26344a26}
+.bill-picker-menu[hidden]{display:none}
+.bill-picker-search{width:100%;height:34px;padding:6px 9px;border:1px solid #b9c8dc;border-radius:5px;font:12px Arial,sans-serif;outline-color:#4e8fe8}
+.bill-picker-options{max-height:245px;overflow:auto;margin-top:5px}
+.bill-picker-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 9px;border:0;border-radius:4px;background:#fff;color:#34435a;text-align:left;font:12px Arial,sans-serif;cursor:pointer}
+.bill-picker-option:hover,.bill-picker-option:focus{background:#f1f6ff;outline:0}
+.bill-picker-option[aria-selected="true"]{background:#eaf2ff;color:#2167c5}
+.bill-picker-option[hidden],.bill-picker-group[hidden]{display:none}
+.bill-picker-tick{visibility:hidden;color:#2879d8;font-weight:700}
+.bill-picker-option[aria-selected="true"] .bill-picker-tick{visibility:visible}
+.bill-picker-group{padding:8px 9px 4px;color:#7c899b;font-size:10px;font-weight:700;text-transform:uppercase}
+.bill-picker-empty{padding:13px 9px;color:#7d8999;text-align:center;font-size:11px}
+.bill-picker-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;clip-path:inset(50%)!important}
+.bill-lines td .bill-picker-trigger{min-height:32px;padding:5px 6px;font-size:11px}
+.bill-lines td .bill-picker-menu{min-width:240px}
 .bill-bulk-modal{width:min(600px,calc(100vw - 30px))}
 .bill-bulk-options{max-height:55vh;overflow:auto;margin-top:10px;border:1px solid #e5eaf0;border-radius:5px}
 .bill-bulk-options label{display:flex;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid #edf0f4;color:#34435a;cursor:pointer}

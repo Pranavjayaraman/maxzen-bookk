@@ -40,7 +40,7 @@ Reference recording: `reference/videos/bill.mp4` (SHA-256 `BED8C58493C2CD29A7A2C
 | BILL-007 | Yes | State actions, draft deletion, vendor-credit creation, and Print/Download PDF are wired to local APIs. |
 | BILL-008 | Yes | On-page preview and Print/Download both use the selected template and shared document data model. |
 | BILL-009 | Partial | Fields, GST details dialog, delivery address dialog, fixed footer, and number series are wired. Native date input is used; the visual format differs from the video’s locale presentation. |
-| BILL-010 | Partial | Vendor, item, customer, and account options can be filtered with search fields; account choices are grouped by account type. These are paired with native selects rather than the reference’s integrated searchable picker menu. |
+| BILL-010 | Partial | Vendor, item, customer, and account controls now open integrated searchable menus with selected ticks, account group headings, and a no-results state. Delivery-address source selection and saved address choices are present; the complete source address list is not legible in the reference. |
 | BILL-011 | Partial | Warehouse, selection type, transaction tax, and subject controls exist. Full option lists are not legible in the recording, so the available local options are used. |
 | BILL-012 | Yes | Add/remove item rows, item auto-fill, GST, customer/account fields, separate landed-cost rows, ITC flag, and a multi-item bulk picker all save to Bill lines. |
 | BILL-013 | Partial | GST, TDS/TCS, discount, shipping, and round-off are included in bill totals. Exact full tax dropdown options and all formulas are not shown clearly in the recording. |
@@ -48,7 +48,7 @@ Reference recording: `reference/videos/bill.mp4` (SHA-256 `BED8C58493C2CD29A7A2C
 | BILL-015 | Yes | Unsaved-change confirmation and close controls are implemented. |
 | BILL-016 | Partial | Payment record form, modes, draft/paid actions, account allocation, and attachment upload exist. The reference’s provider graphics and payment # behavior are simplified for local storage. |
 | BILL-017 | Yes | Payment modes are stored locally; Add New opens a save/cancel modal. |
-| BILL-018 | Partial | Local bank/cash accounts populate searchable Paid Through controls. The account type group headings and selected option are present, but the control uses a search field paired with a native select. |
+| BILL-018 | Yes | Local bank/cash accounts populate searchable Paid Through menus with account type group headings and a selected tick. |
 | BILL-019 | Assumed | External payment provider marks are informational only; external payment integrations are not available offline. |
 | BILL-020 | Partial | Payment returns to the selected Bill; the reference does not show the successful receipt state. |
 
