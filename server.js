@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   if (req.url.startsWith('/api/delivery-challans')) return handleDeliveryChallansApi(req, res);
   if (req.url.startsWith('/api/credit-notes')) return handleCreditNotesApi(req, res);
   if (req.url.startsWith('/api/payments-received') || req.url.startsWith('/api/purchase-settings')) return handlePurchasesApi(req, res);
-  if (req.url.startsWith('/api/vendors') || req.url.startsWith('/api/purchase-bootstrap') || req.url.startsWith('/api/purchase-history') || req.url.startsWith('/api/purchase-attachments') || req.url.startsWith('/api/expense-taxes') || req.url.startsWith('/api/expense-settings') || req.url.startsWith('/api/expense-custom-fields')) return handlePurchasesApi(req, res);
+  if (req.url.startsWith('/api/vendors') || req.url.startsWith('/api/purchase-bootstrap') || req.url.startsWith('/api/purchase-history') || req.url.startsWith('/api/purchase-comments') || req.url.startsWith('/api/purchase-attachments') || req.url.startsWith('/api/expense-taxes') || req.url.startsWith('/api/expense-settings') || req.url.startsWith('/api/expense-custom-fields')) return handlePurchasesApi(req, res);
   if (req.url.startsWith('/api/purchase-orders') || req.url.startsWith('/api/purchase-receives') || req.url.startsWith('/api/bills') || req.url.startsWith('/api/expenses') || req.url.startsWith('/api/recurring-expenses') || req.url.startsWith('/api/vendor-credits') || req.url.startsWith('/api/payments-made')) return handlePurchasesApi(req, res);
   if (req.url.startsWith('/api/retainer-invoices')) return handleRetainerInvoicesApi(req, res);
   if (req.url.startsWith('/api/recurring-invoices') || req.url.startsWith('/api/recurring-invoice-settings')) return handleRecurringInvoicesApi(req, res);
