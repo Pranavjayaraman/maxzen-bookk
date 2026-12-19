@@ -1,0 +1,10 @@
+ALTER TABLE vendors ADD COLUMN vendor_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE vendors ADD COLUMN fax TEXT NOT NULL DEFAULT '';
+ALTER TABLE vendors ADD COLUMN website_url TEXT NOT NULL DEFAULT '';
+ALTER TABLE vendors ADD COLUMN language TEXT NOT NULL DEFAULT 'English';
+ALTER TABLE vendors ADD COLUMN portal_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE vendors ADD COLUMN custom_fields_json TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE vendors ADD COLUMN reporting_tags_json TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE vendors ADD COLUMN payable_account_id INTEGER;
+CREATE UNIQUE INDEX IF NOT EXISTS vendors_vendor_number_unique ON vendors(vendor_number) WHERE vendor_number<>'';
+ALTER TABLE vendor_addresses ADD COLUMN fax TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,16 @@
+ALTER TABLE recurring_expenses ADD COLUMN location_id INTEGER REFERENCES locations(id);
+ALTER TABLE recurring_expenses ADD COLUMN currency TEXT NOT NULL DEFAULT 'INR';
+ALTER TABLE recurring_expenses ADD COLUMN expense_type TEXT NOT NULL DEFAULT 'Goods';
+ALTER TABLE recurring_expenses ADD COLUMN sac_code TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN gst_treatment TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN source_of_supply TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN destination_of_supply TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN reverse_charge INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE recurring_expenses ADD COLUMN tax_inclusive INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE recurring_expenses ADD COLUMN tax_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN tax_type TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN invoice_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE recurring_expenses ADD COLUMN customer_id INTEGER REFERENCES customers(id);
+ALTER TABLE recurring_expenses ADD COLUMN billable INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE recurring_expenses ADD COLUMN reporting_tags_json TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE recurring_expenses ADD COLUMN custom_fields_json TEXT NOT NULL DEFAULT '{}';
