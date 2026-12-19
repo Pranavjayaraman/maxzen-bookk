@@ -6,7 +6,6 @@ const salesPages={
  invoices:{title:'Invoices',noun:'invoice',fields:['DATE','INVOICE#','ORDER NUMBER','CUSTOMER NAME','STATUS','DUE DATE','AMOUNT','BALANCE DUE'],create:'invoice'},
  'delivery-challans':{title:'Delivery Challans',noun:'delivery challan',fields:['DATE','CHALLAN#','ORDER NUMBER','CUSTOMER NAME','STATUS','ITEMS','QUANTITY'],create:'delivery-challan'},
  payments:{title:'Payments Received',noun:'payment',fields:['DATE','PAYMENT#','CUSTOMER NAME','INVOICE#','MODE','AMOUNT'],create:'payment'},
- 'sales-returns':{title:'Sales Returns',noun:'sales return',fields:['DATE','RETURN#','CUSTOMER NAME','INVOICE#','ITEM','QUANTITY','STATUS'],create:'sales-return'},
  'credit-notes':{title:'Credit Notes',noun:'credit note',fields:['DATE','CREDIT NOTE#','CUSTOMER NAME','INVOICE#','REASON','STATUS','AMOUNT'],create:'credit-note'}
 };
 state.customers ||= [];
