@@ -1,0 +1,1 @@
+ALTER TABLE quotes ADD COLUMN gst_treatment TEXT NOT NULL DEFAULT '';
