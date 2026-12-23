@@ -4,8 +4,8 @@ Status: TODO / DOING / DONE / BLOCKED. No task is DONE until the UI actions and 
 
 ## Entry gate and safety
 - [x] UAT-000 Copy original prompt and establish branch `uat` plus baseline tag `pre-uat`.
-- [ ] UAT-001 Verify isolated test DB runner and record baseline application/test results.
-- [ ] UAT-002 Inventory each shipped module against requested entities and log missing screens/actions as defects.
+- [x] UAT-001 Verify isolated test DB runner and record baseline application/test results.
+- [ ] UAT-002 Inventory each shipped module against requested entities and log missing screens/actions as defects (route inventory done; exact form/action matrix pending).
 - [ ] UAT-003 Provide role fixtures/login helper (Admin, Accountant, Staff, Viewer), or log unavailable role behavior.
 
 ## Five-perspective data tasks
