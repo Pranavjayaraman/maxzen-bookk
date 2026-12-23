@@ -1,6 +1,6 @@
 # UAT report
 
-Status: Step 0 discovery in progress. No UI-created five-perspective records exist and no UAT task has passed yet.
+Status: UAT in progress. Customer P1–P5 were created through the UI in a dedicated isolated database; other entity groups and cross-cutting requirements remain incomplete.
 
 ## Entry check
 - Branch `uat`: created from the current `combobox` branch state.
@@ -19,3 +19,9 @@ The mapping of existing test evidence to every requested UAT section is in docs/
 Latest `node scripts/run_workflow_tests.cjs`: PASS, 27/27 checks in a fresh `.tmp/` SQLite database. UI smoke passed 25 routes. UI crawl passed 25 routes, 581 visible controls, 75 viewport observations, 0 exceptions and 0 failed requests. UI interaction audit attempted 604 controls, with 0 exceptions/failed requests; 17 were network-only and 133 had no observed outcome. Negative workflow tests print expected rejected-action stack traces; investigate against the health requirement. A read-only SQLite check on the isolated workflow DB returned `integrity_check=ok` and no `foreign_key_check` rows. These are baseline regressions only; they do not count as UAT records or as either of the UAT's complete passes.
 
 
+
+## Customers P1–P5
+
+PASS for five created customer perspectives; see `docs/UAT_DATA_SHEET.md` and screenshots in `docs/uat_screens/`. The browser script used the real customer form and Save action; shared dropdowns were selected by keyboard. It reopened P1 in Edit and verified the persisted display name, GST treatment, and state label; marked P4 inactive; rejected a duplicate P5 display name; and verified exactly five matching records in UI state and the read-only API check. No browser exceptions. Isolated DB integrity `ok`, foreign-key violations `0`.
+
+This is not a complete Customers UAT pass: all fields, every row/menu button, all file/import/export flows, every viewport and role behavior still need separate checks.

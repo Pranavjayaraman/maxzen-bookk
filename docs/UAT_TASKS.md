@@ -15,7 +15,7 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 | Entity | P1 | P2 | P3 | P4 | P5 | Status |
 |---|---|---|---|---|---|---|
 | Organisation / locations / users | UAT-MST-P1 | UAT-MST-P2 | UAT-MST-P3 | UAT-MST-P4 | UAT-MST-P5 | TODO |
-| Customers | UAT-CUS-P1 | UAT-CUS-P2 | UAT-CUS-P3 | UAT-CUS-P4 | UAT-CUS-P5 | TODO |
+| Customers | UAT-CUS-P1 | UAT-CUS-P2 | UAT-CUS-P3 | UAT-CUS-P4 | UAT-CUS-P5 | PARTIAL (five record scenarios pass; wider form/action kits pending) |
 | Vendors | UAT-VEN-P1 | UAT-VEN-P2 | UAT-VEN-P3 | UAT-VEN-P4 | UAT-VEN-P5 | TODO |
 | Items | UAT-ITM-P1 | UAT-ITM-P2 | UAT-ITM-P3 | UAT-ITM-P4 | UAT-ITM-P5 | TODO |
 | Locations / stock adjustments / transfers | UAT-INV-P1 | UAT-INV-P2 | UAT-INV-P3 | UAT-INV-P4 | UAT-INV-P5 | TODO |
@@ -58,3 +58,11 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 - [ ] UAT-X-CLEANUP: test-data cleanup and reproducible demo seed.
 
 
+
+### Customer five-perspective UI task results
+- [x] UAT-CUS-P1 Registered Tamil Nadu customer created and round-tripped in Edit.
+- [x] UAT-CUS-P2 Customer with blank email and Net 30 term created.
+- [x] UAT-CUS-P3 Unregistered customer with inter-state place of supply and no GSTIN created.
+- [x] UAT-CUS-P4 Customer marked inactive through detail UI and DB status verified.
+- [x] UAT-CUS-P5 Tamil/Unicode/special-character name persisted; duplicate display-name attempt rejected without a sixth record.
+- [ ] Customer-wide button/field/action, three-viewport, file, role and every-form UAT remains incomplete.
