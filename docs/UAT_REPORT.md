@@ -31,3 +31,9 @@ This is not a complete Customers UAT pass: all fields, every row/menu button, al
 PASS for five created vendor perspectives in the same isolated UAT DB. The browser drove the real form/save actions and shared dropdown keyboard selection; vendor P1 was reopened in Edit; P4 was marked inactive; P5 Unicode was saved; and duplicate display-name submission returned the conflict message without creating a sixth record. API/list verification found exactly five. Screenshots are in `docs/uat_screens/vendors_*.png`. No browser exceptions; DB integrity `ok`; FK violations `0`.
 
 This is not a complete Vendor UAT pass: the all-fields/buttons, all file paths, all device widths and role tests have not been completed.
+
+## Items P1–P5
+
+PASS for five item records in the isolated UAT DB. UI Save created tracked normal goods, low-stock goods, a non-inventory service with HSN/SAC and 0% GST, an inactive item, and a Unicode/long-SKU/high-amount/0.01-stock item. Duplicate SKU submission was rejected and the DB/API count remained five. The service unit initially did not round-trip; it was corrected by selecting `pcs` in the shared dropdown during edit and verifying the saved DB value. Removed the extra Sales/Purchase Account search fields and verified their selects are the sole searchable control. Screenshots and test implementation are committed.
+
+Full item action/import/export/image/viewport/role coverage remains incomplete.

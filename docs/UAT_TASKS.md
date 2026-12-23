@@ -17,7 +17,7 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 | Organisation / locations / users | UAT-MST-P1 | UAT-MST-P2 | UAT-MST-P3 | UAT-MST-P4 | UAT-MST-P5 | TODO |
 | Customers | UAT-CUS-P1 | UAT-CUS-P2 | UAT-CUS-P3 | UAT-CUS-P4 | UAT-CUS-P5 | PARTIAL (five record scenarios pass; wider form/action kits pending) |
 | Vendors | UAT-VEN-P1 | UAT-VEN-P2 | UAT-VEN-P3 | UAT-VEN-P4 | UAT-VEN-P5 | PARTIAL (five record scenarios pass; broader audit pending) |
-| Items | UAT-ITM-P1 | UAT-ITM-P2 | UAT-ITM-P3 | UAT-ITM-P4 | UAT-ITM-P5 | TODO |
+| Items | UAT-ITM-P1 | UAT-ITM-P2 | UAT-ITM-P3 | UAT-ITM-P4 | UAT-ITM-P5 | PARTIAL (five record scenarios pass; broader audit pending) |
 | Locations / stock adjustments / transfers | UAT-INV-P1 | UAT-INV-P2 | UAT-INV-P3 | UAT-INV-P4 | UAT-INV-P5 | TODO |
 | Quotes | UAT-QTE-P1 | UAT-QTE-P2 | UAT-QTE-P3 | UAT-QTE-P4 | UAT-QTE-P5 | TODO |
 | Sales Orders | UAT-SO-P1 | UAT-SO-P2 | UAT-SO-P3 | UAT-SO-P4 | UAT-SO-P5 | TODO |
@@ -75,3 +75,13 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 - [x] UAT-VEN-P5 Unicode/special-character name persisted; duplicate name blocked by API with five records remaining.
 - [ ] Vendor-wide field/button/file/three-viewport/role audit remains pending.
 
+
+### Item five-perspective UI task results
+- [x] UAT-ITM-P1 Tracked goods, 18% GST, opening stock and prices saved.
+- [x] UAT-ITM-P2 Low-stock tracked item saved and low-stock threshold verified.
+- [x] UAT-ITM-P3 Service, SAC and 0% GST saved; blank unit found in first pass, corrected through edit UI and reverified.
+- [x] UAT-ITM-P4 Item marked inactive through detail UI.
+- [x] UAT-ITM-P5 Long SKU, Tamil/special-character name, 0.01 quantity and >₹10,00,000 prices saved.
+- [x] Duplicate SKU submit rejected without a sixth UAT item.
+- [x] Removed duplicate Sales/Purchase account search inputs; verified each account now uses one shared searchable select.
+- [ ] Items-wide buttons/filters/import/export/image upload/all viewports/role permissions remain pending.
