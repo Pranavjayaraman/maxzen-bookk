@@ -1,9 +1,11 @@
+const { databasePath } = require('./database-path');
 const path=require('path');
 const fs=require('fs');
 const {DatabaseSync}=require('node:sqlite');
-const db=new DatabaseSync(path.join(__dirname,'data','items.sqlite'));
+const db=new DatabaseSync(databasePath());
 db.exec(fs.readFileSync(path.join(__dirname,'migrations','026_pdf_templates.sql'),'utf8'));
 db.exec(fs.readFileSync(path.join(__dirname,'migrations','028_bill_pdf_templates.sql'),'utf8'));
+db.exec(fs.readFileSync(path.join(__dirname,'migrations','031_default_organization_profile.sql'),'utf8'));
 const send=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data))};
 const body=req=>new Promise((resolve,reject)=>{let raw='';req.on('data',c=>raw+=c);req.on('end',()=>{try{resolve(raw?JSON.parse(raw):{})}catch(e){reject(e)}});req.on('error',reject)});
 const types=['quote','sales_order','invoice','purchase_order','bill','customer_statement'];

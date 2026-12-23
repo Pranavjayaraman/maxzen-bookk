@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: demo-max-books
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+    disk:
+      name: demo-max-books-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

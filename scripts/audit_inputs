@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..');
+const publicDir = path.join(root, 'public');
+const sourceFiles = fs.readdirSync(publicDir).filter(name => /\.(?:js|html)$/.test(name));
+const rows = [];
+const lookup = /state|city|country|payment.?mode|payment.?term|unit|tax|gst|reason|carrier|category|account|location|salesperson|customer|vendor|item|status|currency|discount|frequency|contact|invoice|bill/i;
+for (const file of sourceFiles) {
+  const text = fs.readFileSync(path.join(publicDir, file), 'utf8');
+  for (const match of text.matchAll(/<(select|datalist)\b([^>]*)>/gi)) {
+    const line = text.slice(0, match.index).split('\n').length;
+    const attr = match[2];
+    const name = attr.match(/\bname=["']([^"']+)/i)?.[1] || attr.match(/\bid=["']([^"']+)/i)?.[1] || '(unnamed)';
+    const before = text.slice(Math.max(0, match.index - 500), match.index);
+    const label = [...before.matchAll(/<label[^>]*>([\s\S]*?)$/gi)].at(-1)?.[1]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(-90) || name;
+    const type = match[1].toLowerCase();
+    rows.push({ page: file, field: label, name, control: type === 'select' ? 'native select' : 'datalist', classification: type === 'datalist' ? (lookup.test(name + ' ' + label) ? 'B/C review' : 'C') : (lookup.test(name + ' ' + label) ? 'A/B review' : 'A/D review'), target: type === 'datalist' ? 'LookupCombobox / CreatableCombobox' : 'SearchableSelect', line });
+  }
+  for (const match of text.matchAll(/<input\b([^>]*)>/gi)) {
+    const attr = match[1], name = attr.match(/\bname=["']([^"']+)/i)?.[1] || attr.match(/\bid=["']([^"']+)/i)?.[1];
+    if (!name || /\btype=["']hidden["']/i.test(attr) || !lookup.test(name)) continue;
+    const line = text.slice(0, match.index).split('\n').length;
+    const next = text.slice(match.index + match[0].length, match.index + match[0].length + 500);
+    if (/^\s*(?:<[^>]*>\s*){0,5}<select\b/i.test(next)) rows.push({ page: file, field: name, name, control: 'text input + nearby select', classification: 'A/B review', target: 'single SearchableSelect / LookupCombobox', line });
+  }
+}
+const grouped = new Map();
+for (const row of rows) grouped.set(row.page, (grouped.get(row.page) || 0) + 1);
+let runtime = null;
+if (!process.argv.includes('--source-only')) {
+  const crawl = spawnSync(process.execPath, [path.join(__dirname, 'run_workflow_tests.cjs')], { cwd: root, env: { ...process.env, UI_CRAWL_ONLY: '1' }, encoding: 'utf8', timeout: 600000 });
+  if (crawl.status !== 0) { process.stderr.write(crawl.stderr || crawl.stdout || 'Live input inventory failed.\n'); process.exit(crawl.status || 1); }
+  const resultFile = crawl.stdout.match(/result=([^\r\n]+\.json)/)?.[1];
+  if (resultFile && fs.existsSync(resultFile)) runtime = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
+}
+const runtimeRows = runtime?.pageRows?.flatMap(page => (page.controlInventory || []).map(control => ({ page: page.page, label: control.label || control.role || control.tag, control: `${control.tag}${control.role ? ` (${control.role})` : ''}`, classification: /combobox|option/i.test(control.role) ? 'A/B runtime review' : 'runtime review', target: 'SearchableSelect / LookupCombobox / CreatableCombobox / InputGroup' }))) || [];
+const runtimeSelects = runtime?.pageRows?.reduce((sum, page) => sum + (page.selects || 0), 0) ?? 'not run';
+const markdown = ['# Input source inventory', '', `Generated ${new Date().toISOString()}. Source and runtime counts are separated because template literals generate controls after navigation.`, '', `Source: ${rows.filter(x => x.control === 'native select').length} native select templates, ${rows.filter(x => x.control === 'datalist').length} datalist templates, and ${rows.filter(x => x.control.includes('+')).length} likely adjacent input/select pairs across ${grouped.size} source files.`, `Runtime: ${runtime ? `${runtime.pages} routes, ${runtime.pageRows.reduce((sum, page) => sum + page.visible, 0)} visible controls, ${runtimeSelects} visible native selects` : 'not available'}.`, '', '| Page/file | Field label / name | Current control(s) | Classification | Target | Source line |', '| --- | --- | --- | --- | --- | --- |', ...rows.map(x => `| ${x.page} | ${x.field.replaceAll('|', '\\|')} (${x.name}) | ${x.control} | ${x.classification} | ${x.target} | ${x.line} |`), '', '## Running page control inventory', '', '| Page | Control label | Current control | Classification | Shared target |', '| --- | --- | --- | --- | --- |', ...runtimeRows.map(x => `| ${x.page} | ${x.label.replaceAll('|', '\\|')} | ${x.control} | ${x.classification} | ${x.target} |`), '', 'Native controls hidden inside a shared wrapper still preserve the existing form contract. They count as migrated only after keyboard, selection, validation, save/reload, viewport and clipping checks pass for that page.', ''].join('\n');
+fs.writeFileSync(path.join(root, 'docs/COMBO_INPUT_INVENTORY.md'), markdown);
+console.log(`Input source audit: ${rows.filter(x => x.control === 'native select').length} select templates, ${rows.filter(x => x.control === 'datalist').length} datalist templates, ${rows.filter(x => x.control.includes('+')).length} likely pairs, ${runtime?.pages ?? 0} live routes. Report: docs/COMBO_INPUT_INVENTORY.md`);

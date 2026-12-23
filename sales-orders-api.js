@@ -1,11 +1,12 @@
+const { databasePath } = require('./database-path');
+const { storageDirectory } = require('./storage-path');
 const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
-const dataDir = path.join(__dirname, 'data');
-const fileDir = path.join(dataDir, 'sales-order-attachments');
+const fileDir = storageDirectory('sales-order-attachments');
 fs.mkdirSync(fileDir, { recursive: true });
-const db = new DatabaseSync(path.join(dataDir, 'items.sqlite'));
+const db = new DatabaseSync(databasePath());
 db.exec('PRAGMA foreign_keys=ON');
 db.exec(fs.readFileSync(path.join(__dirname, 'migrations', '005_sales_orders.sql'), 'utf8'));
 function ensureColumn(table, name, definition) {
@@ -68,6 +69,16 @@ function saveOrder(orderId, input, creating) {
   if (input.expected_shipment_date && input.sales_order_date && input.expected_shipment_date < input.sales_order_date) errors.push('Expected Shipment Date cannot be before the Sales Order Date.');
   if (!Array.isArray(input.items) || !input.items.some(row => row.row_type !== 'header' && (Number(row.item_id) || String(row.description || '').trim()))) errors.push('Add at least one valid item row.');
   if (errors.length) throw Object.assign(new Error(errors.join('\n')), { status: 400, errors });
+  const quoteId = Number(input.quote_id) || null;
+  if (quoteId) {
+    const quote = db.prepare('SELECT status,customer_id FROM quotes WHERE id=?').get(quoteId);
+    if (!quote) throw Object.assign(new Error('Source Quote was not found.'), { status: 404 });
+    if (Number(quote.customer_id) !== Number(input.customer_id)) throw Object.assign(new Error('The source Quote belongs to a different customer.'), { status: 400 });
+    const currentQuoteId = orderId ? Number(db.prepare('SELECT quote_id FROM sales_orders WHERE id=?').get(orderId)?.quote_id || 0) : 0;
+    if (quote.status !== 'accepted' && !(currentQuoteId === quoteId && quote.status === 'converted')) throw Object.assign(new Error('Accept the Quote before converting it to a Sales Order.'), { status: 409 });
+    const existing = db.prepare('SELECT id FROM sales_orders WHERE quote_id=? AND id!=COALESCE(?,0)').get(quoteId, orderId || 0);
+    if (existing) throw Object.assign(new Error('This Quote is already linked to a Sales Order.'), { status: 409 });
+  }
   const methodName=String(input.delivery_method_name||'').trim();
   if(methodName&&!Number(input.delivery_method_id)){db.prepare('INSERT OR IGNORE INTO delivery_methods(name) VALUES(?)').run(methodName);input.delivery_method_id=db.prepare('SELECT id FROM delivery_methods WHERE name=? COLLATE NOCASE').get(methodName)?.id||null;}
   const status = allowedStatuses.has(input.status) ? input.status : 'draft';
@@ -159,7 +170,7 @@ async function handleSalesOrdersApi(req,res) {
       const id=Number(parts[2]),old=db.prepare('SELECT * FROM sales_orders WHERE id=?').get(id); if(!old)return send(res,404,{error:'Sales Order not found.'});
       if (method==='GET') return send(res,200,full(old));
       if (method==='PUT') { const x=await body(req); db.exec('BEGIN IMMEDIATE'); try{x.sales_order_number=old.sales_order_number;const saved=saveOrder(id,x,false);db.exec('COMMIT');return send(res,200,saved)}catch(error){db.exec('ROLLBACK');throw error} }
-      if (method==='PATCH') { const x=await body(req); if(x.action==='delete'){db.prepare('DELETE FROM sales_orders WHERE id=?').run(id);return send(res,200,{ok:true})} if(x.action==='status'){if(!allowedStatuses.has(x.status))return send(res,400,{error:'Invalid Sales Order status.'});db.prepare('UPDATE sales_orders SET status=?,order_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(x.status,x.status==='void'?'Void':x.status==='confirmed'?'Confirmed':x.status==='closed'?'Closed':'Open',id);db.prepare("UPDATE sales_order_items SET committed_quantity=CASE WHEN ?='confirmed' AND item_id IN (SELECT id FROM items WHERE track_inventory=1) THEN quantity ELSE 0 END WHERE sales_order_id=?").run(x.status,id);log(id,`Marked ${x.status}`);return send(res,200,full(db.prepare('SELECT * FROM sales_orders WHERE id=?').get(id)))} if(x.action==='clone'){const copy=full(old);delete copy.id;copy.sales_order_number='';copy.status='draft';copy.quote_id=null;const result=saveOrder(null,{...copy,items:copy.items},true);return send(res,201,result)} }
+      if (method==='PATCH') { const x=await body(req); if(x.action==='delete'){if(!['draft','void'].includes(old.status))return send(res,409,{error:'Only Draft or Void Sales Orders can be deleted.'});db.prepare('DELETE FROM sales_orders WHERE id=?').run(id);return send(res,200,{ok:true})} if(x.action==='status'){if(!allowedStatuses.has(x.status))return send(res,400,{error:'Invalid Sales Order status.'});const transitions={draft:['confirmed','pending_approval'],pending_approval:['approved','void'],approved:['confirmed','void'],confirmed:['closed','void'],partially_invoiced:['closed'],invoiced:['closed'],overdue:[],closed:[],void:[],customer_viewed:['confirmed']};if(!transitions[old.status]?.includes(x.status))return send(res,409,{error:`Cannot change Sales Order status from ${old.status} to ${x.status}.`});if(x.status==='void'){const billed=db.prepare("SELECT COUNT(*) n FROM invoices WHERE sales_order_id=? AND status NOT IN ('draft','void')").get(id).n;const shipped=db.prepare("SELECT COUNT(*) n FROM inventory_packages WHERE sales_order_id=? AND status IN ('Shipped','Delivered')").get(id).n;if(billed||shipped)return send(res,409,{error:'A Sales Order with invoiced or shipped quantities cannot be voided.'})}db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE sales_orders SET status=?,order_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(x.status,x.status==='void'?'Void':x.status==='confirmed'?'Confirmed':x.status==='closed'?'Closed':'Open',id);db.prepare("UPDATE sales_order_items SET committed_quantity=CASE WHEN ?='confirmed' AND item_id IN (SELECT id FROM items WHERE track_inventory=1) THEN quantity ELSE 0 END WHERE sales_order_id=?").run(x.status,id);log(id,`Marked ${x.status}`);db.exec('COMMIT');return send(res,200,full(db.prepare('SELECT * FROM sales_orders WHERE id=?').get(id)))}catch(error){db.exec('ROLLBACK');throw error}} if(x.action==='clone'){const copy=full(old);delete copy.id;copy.sales_order_number='';copy.status='draft';copy.quote_id=null;const result=saveOrder(null,{...copy,items:copy.items},true);return send(res,201,result)} }
     }
     return send(res,405,{error:'Method not allowed.'});
   } catch(error) {

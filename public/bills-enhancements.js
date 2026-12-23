@@ -3,35 +3,10 @@ const bmOriginalDrawForm=bmDrawForm;
 const bmOriginalDrawDetail=bmDrawDetail;
 const bmOriginalDrawPayment=bmDrawPayment;
 
-function bmEnhanceSelect(select){
-  if(!select||select.dataset.bmSearchReady)return;
-  const picker=document.createElement('div');picker.className='bill-picker';
-  const trigger=document.createElement('button');trigger.type='button';trigger.className='bill-picker-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
-  const menu=document.createElement('div');menu.className='bill-picker-menu';menu.hidden=true;
-  const search=document.createElement('input');search.type='search';search.className='bill-picker-search';search.placeholder=select.matches('[name="vendor_id"]')?'Search vendors':select.matches('[data-bm-item]')?'Search items':select.matches('[data-bm-account]')?'Search accounts':select.matches('[data-bm-customer]')?'Search customers':'Search accounts';search.setAttribute('aria-label',search.placeholder);
-  const options=document.createElement('div');options.className='bill-picker-options';options.setAttribute('role','listbox');menu.append(search,options);
-  const empty=document.createElement('div');empty.className='bill-picker-empty';empty.textContent='NO RESULTS FOUND';empty.hidden=true;menu.append(empty);
-  const placeholder=select.querySelector(':scope > option[value=""]')?.textContent||`Select ${search.placeholder.replace(/^Search /,'').replace(/s$/,'')}`;
-  const sync=()=>{trigger.textContent=(select.selectedOptions[0]?.textContent||placeholder)+'⌄';trigger.classList.toggle('is-placeholder',!select.value);for(const b of options.querySelectorAll('[data-value]'))b.setAttribute('aria-selected',String(b.dataset.value===select.value))};
-  const addOption=(option,groupName='')=>{const row=document.createElement('button');row.type='button';row.className='bill-picker-option';row.setAttribute('role','option');row.dataset.value=option.value;row.dataset.search=(groupName+' '+option.textContent).toLocaleLowerCase();row.textContent=option.textContent.trim();const tick=document.createElement('span');tick.className='bill-picker-tick';tick.textContent='✓';row.append(tick);row.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));sync();close()};options.append(row)};
-  for(const child of select.children){if(child.tagName==='OPTGROUP'){const heading=document.createElement('div');heading.className='bill-picker-group';heading.setAttribute('role','group');heading.textContent=child.label;options.append(heading);for(const option of child.children)addOption(option,child.label)}else if(child.tagName==='OPTION')addOption(child)}
-  const filter=()=>{const q=search.value.trim().toLocaleLowerCase();let count=0;for(const option of options.querySelectorAll('.bill-picker-option')){option.hidden=!!q&&!option.dataset.search.includes(q);if(!option.hidden)count++}for(const heading of options.querySelectorAll('.bill-picker-group')){let sibling=heading.nextElementSibling,visible=false;while(sibling&&!sibling.classList.contains('bill-picker-group')){if(sibling.classList.contains('bill-picker-option')&&!sibling.hidden)visible=true;sibling=sibling.nextElementSibling}heading.hidden=!!q&&!visible}empty.hidden=count!==0};
-  const close=()=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');window.removeEventListener('scroll',close,true);window.removeEventListener('resize',close);picker.append(menu);menu.style.cssText=''};
-  menu._bmClose=close;
-  trigger.onclick=()=>{const open=menu.hidden;document.querySelectorAll('.bill-picker-menu:not([hidden])').forEach(x=>x._bmClose?.());menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open){const rect=trigger.getBoundingClientRect();menu.style.position='fixed';menu.style.left=`${Math.max(8,Math.min(rect.left,innerWidth-280))}px`;menu.style.top=`${Math.max(8,Math.min(rect.bottom+4,innerHeight-310))}px`;menu.style.width=`${Math.max(rect.width,240)}px`;menu.style.zIndex='150';document.body.append(menu);window.addEventListener('scroll',close,true);window.addEventListener('resize',close);search.value='';filter();search.focus()}};
-  search.oninput=filter;search.onkeydown=e=>{if(e.key==='Escape'){close();trigger.focus()}if(e.key==='ArrowDown'){e.preventDefault();options.querySelector('.bill-picker-option:not([hidden])')?.focus()}};
-  menu.onkeydown=e=>{if(e.key==='Escape'){close();trigger.focus()}};
-  select.addEventListener('change',sync);select.dataset.bmSearchReady='true';select.classList.add('bill-picker-native');select.parentElement.insertBefore(picker,select);picker.append(trigger,menu,select);sync();
-}
-
+function bmEnhanceSelect(select){window.SharedInputControls?.SearchableSelect?.enhance(select)}
 function bmEnhanceSelects(root=document){
   root.querySelectorAll('[data-bm-option-search]').forEach(input=>input.remove());
   root.querySelectorAll('.bill-form-page select[name="vendor_id"],.bill-form-page select[data-bm-item],.bill-form-page select[data-bm-account],.bill-form-page select[data-bm-customer],#bmPaymentForm select[name="paid_through"],#bmPaymentForm select[name="paid_through_account"]').forEach(bmEnhanceSelect);
-}
-
-if(!document.documentElement.dataset.bmPickerOutside){
-  document.documentElement.dataset.bmPickerOutside='true';
-  document.addEventListener('click',e=>{if(e.target.closest('.bill-picker')||e.target.closest('.bill-picker-menu'))return;document.querySelectorAll('.bill-picker-menu:not([hidden])').forEach(menu=>menu._bmClose?.())});
 }
 
 function bmBulkItems(){

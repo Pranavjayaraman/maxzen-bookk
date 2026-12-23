@@ -1,11 +1,12 @@
+const { databasePath } = require('./database-path');
+const { storageDirectory } = require('./storage-path');
 const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
-const dataDir = path.join(__dirname, 'data');
-const imageDir = path.join(dataDir, 'item-images');
+const imageDir = storageDirectory('item-images');
 fs.mkdirSync(imageDir, { recursive: true });
-const db = new DatabaseSync(path.join(dataDir, 'items.sqlite'));
+const db = new DatabaseSync(databasePath());
 db.exec('PRAGMA foreign_keys = ON');
 db.exec(fs.readFileSync(path.join(__dirname, 'migrations', '001_items.sql'), 'utf8'));
 db.exec(fs.readFileSync(path.join(__dirname, 'migrations', '002_seed.sql'), 'utf8'));

@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#202943"><title>Books — Demo IT Solutions</title>
+  <meta name="theme-color" content="#176f68"><title>Maxzen IT Solutions</title>
+  <link rel="icon" type="image/png" href="/maxzen-logo.png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/sales.css">
   <link rel="stylesheet" href="/purchases.css">
   <link rel="stylesheet" href="/vendors-module.css">
   <link rel="stylesheet" href="/items-module.css">
+<link rel="stylesheet" href="/custom-view-builder.css">
   <link rel="stylesheet" href="/customers-module.css">
   <link rel="stylesheet" href="/quotes-module.css">
   <link rel="stylesheet" href="/sales-orders-module.css">
@@ -25,27 +27,34 @@
 <link rel="stylesheet" href="/recurring-bills-video.css?v=2">
   <link rel="stylesheet" href="/payments-made-video.css?v=1">
   <link rel="stylesheet" href="/pdf-templates-module.css">
+  <link rel="stylesheet" href="/email-composer.css">
+  <link rel="stylesheet" href="/banking-module.css">
   <link rel="stylesheet" href="/expenses-module.css">
   <link rel="stylesheet" href="/recurring-expenses-purchases.css">
+  <link rel="stylesheet" href="/packages-module.css">
+  <link rel="stylesheet" href="/shipments-module.css">
+  <link rel="stylesheet" href="/vendor-credits-video.css">
+  <link rel="stylesheet" href="/ui-system.css">
+  <link rel="stylesheet" href="/shared-controls.css">
 </head>
 <body>
 <header class="topbar">
   <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-  <a class="brand" href="#home"><span class="brand-mark">b</span><span>books</span></a>
-  <button class="history" title="Recent activity">◷</button>
+  <a class="brand" href="#home" aria-label="Maxzen IT Solutions home"><img src="/maxzen-logo.png" alt="Maxzen IT Solutions logo"><span>MAXZEN IT SOLUTIONS</span></a>
+  <button class="history" type="button" title="Recent activity" aria-label="Recent activity">◷</button>
   <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search in Items  ( / )"><kbd>/</kbd></label>
-  <div class="top-actions"><button class="quick-add" id="quickAdd" title="Quick create">＋</button><button class="icon-button" title="Settings" data-page="settings">⚙</button><button class="avatar">D</button></div>
+  <div class="top-actions"><button class="quick-add" id="quickAdd" type="button" title="Quick create" aria-label="Quick create">＋</button><button class="icon-button" type="button" title="Settings" aria-label="Settings" data-page="settings">⚙</button><button class="avatar" type="button" aria-label="Maxzen IT Solutions account">M</button></div>
 </header>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="org-switch"><span class="org-logo">D</span><span><b>Demo IT Solutions</b><small>INDIA · INR ₹</small></span><span class="down">⌄</span></div>
+    <div class="org-switch"><img class="org-logo" src="/maxzen-logo.png" alt=""><span><b>MAXZEN IT SOLUTIONS</b><small>INDIA · INR ₹</small></span><span class="down">⌄</span></div>
     <nav id="navigation">
       <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
-      <div class="nav-group items-group" data-nav-group="items"><button class="nav-item nav-parent" data-group-toggle="items"><span class="nav-chevron">⌄</span><span class="nav-icon">▦</span>Items</button><div class="nav-children"><button class="nav-item" data-page="items"><span class="nav-indent"></span>Items<span class="nav-plus" data-create="item">＋</span></button></div></div>
-      <div class="nav-group inventory-group" data-nav-group="inventory"><button class="nav-item nav-parent" data-group-toggle="inventory"><span class="nav-chevron">⌄</span><span class="nav-icon">▤</span>Inventory</button><div class="nav-children"><button class="nav-item" data-page="inventory"><span class="nav-indent"></span>Inventory Adjustments<span class="nav-plus" data-create="adjustment">＋</span></button><button class="nav-item" data-page="transfers"><span class="nav-indent"></span>Transfer Orders</button><button class="nav-item" data-page="locations"><span class="nav-indent"></span>Locations</button></div></div>
-      <div class="nav-group sales-group" data-nav-group="sales"><button class="nav-item nav-parent" data-group-toggle="sales"><span class="nav-chevron">⌄</span><span class="nav-icon">🛒</span>Sales</button><div class="nav-children"><button class="nav-item" data-page="customers"><span class="nav-indent"></span>Customers<span class="nav-plus" data-cm-create="customer">＋</span></button><button class="nav-item" data-page="quotes"><span class="nav-indent"></span>Quotes<span class="nav-plus" data-qm-create="quote">＋</span></button><button class="nav-item" data-page="retainer-invoices"><span class="nav-indent"></span>Retainer Invoices<span class="nav-plus" data-ri-create="retainer-invoice">＋</span></button><button class="nav-item" data-page="sales-orders"><span class="nav-indent"></span>Sales Orders<span class="nav-plus" data-som-create="order">＋</span></button><button class="nav-item" data-page="invoices"><span class="nav-indent"></span>Invoices<span class="nav-plus" data-cm-create="invoice">＋</span></button><button class="nav-item" data-page="recurring-invoices"><span class="nav-indent"></span>Recurring Invoices<span class="nav-plus" data-cm-create="recurring-invoices">＋</span></button><button class="nav-item" data-page="delivery-challans"><span class="nav-indent"></span>Delivery Challans<span class="nav-plus" data-cm-create="delivery-challan">＋</span></button><button class="nav-item" data-page="payments"><span class="nav-indent"></span>Payments Received<span class="nav-plus" data-cm-create="payment">＋</span></button><button class="nav-item" data-page="credit-notes"><span class="nav-indent"></span>Credit Notes<span class="nav-plus" data-cm-create="credit-note">＋</span></button></div></div>
-      <div class="nav-group purchase-group" data-nav-group="purchases"><button class="nav-item nav-parent" data-group-toggle="purchases"><span class="nav-chevron">⌄</span><span class="nav-icon">♧</span>Purchases</button><div class="nav-children"><button class="nav-item" data-page="vendors"><span class="nav-indent"></span>Vendors</button><button class="nav-item" data-page="expenses"><span class="nav-indent"></span>Expenses</button><button class="nav-item" data-page="recurring-expenses"><span class="nav-indent"></span>Recurring Expenses<span class="nav-plus" data-create="recurring-expense">＋</span></button><button class="nav-item" data-page="purchase-orders"><span class="nav-indent"></span>Purchase Orders</button><button class="nav-item" data-page="purchase-receives"><span class="nav-indent"></span>Purchase Receives</button><button class="nav-item" data-page="bills"><span class="nav-indent"></span>Bills</button><button class="nav-item" data-page="recurring-bills"><span class="nav-indent"></span>Recurring Bills</button><button class="nav-item" data-page="payments-made"><span class="nav-indent"></span>Payments Made</button><button class="nav-item" data-page="vendor-credits"><span class="nav-indent"></span>Vendor Credits<span class="nav-plus" data-purchase-create="vendor-credit">＋</span></button></div></div>
-      <div class="nav-group"><div class="group-label">MORE</div><button class="nav-item disabled"><span class="nav-icon">◷</span>Time Tracking <span class="soon">Soon</span></button><button class="nav-item disabled"><span class="nav-icon">▣</span>Banking <span class="soon">Soon</span></button><button class="nav-item disabled"><span class="nav-icon">▥</span>Reports <span class="soon">Soon</span></button></div>
+      <div class="nav-group items-group collapsed" data-nav-group="items"><button class="nav-item nav-parent" data-group-toggle="items"><span class="nav-chevron">⌄</span><span class="nav-icon">▦</span>Items</button><div class="nav-children"><button class="nav-item" data-page="items"><span class="nav-indent"></span>Items<span class="nav-plus" data-create="item">＋</span></button></div></div>
+      <div class="nav-group inventory-group collapsed" data-nav-group="inventory"><button class="nav-item nav-parent" data-group-toggle="inventory"><span class="nav-chevron">⌄</span><span class="nav-icon">▤</span>Inventory</button><div class="nav-children"><button class="nav-item" data-page="shipments"><span class="nav-indent"></span>Shipments</button><button class="nav-item" data-page="packages"><span class="nav-indent"></span>Packages</button></div></div>
+      <div class="nav-group sales-group collapsed" data-nav-group="sales"><button class="nav-item nav-parent" data-group-toggle="sales"><span class="nav-chevron">⌄</span><span class="nav-icon">🛒</span>Sales</button><div class="nav-children"><button class="nav-item" data-page="customers"><span class="nav-indent"></span>Customers<span class="nav-plus" data-cm-create="customer">＋</span></button><button class="nav-item" data-page="quotes"><span class="nav-indent"></span>Quotes<span class="nav-plus" data-qm-create="quote">＋</span></button><button class="nav-item" data-page="retainer-invoices"><span class="nav-indent"></span>Retainer Invoices<span class="nav-plus" data-ri-create="retainer-invoice">＋</span></button><button class="nav-item" data-page="sales-orders"><span class="nav-indent"></span>Sales Orders<span class="nav-plus" data-som-create="order">＋</span></button><button class="nav-item" data-page="invoices"><span class="nav-indent"></span>Invoices<span class="nav-plus" data-cm-create="invoice">＋</span></button><button class="nav-item" data-page="recurring-invoices"><span class="nav-indent"></span>Recurring Invoices<span class="nav-plus" data-cm-create="recurring-invoices">＋</span></button><button class="nav-item" data-page="delivery-challans"><span class="nav-indent"></span>Delivery Challans<span class="nav-plus" data-cm-create="delivery-challan">＋</span></button><button class="nav-item" data-page="payments"><span class="nav-indent"></span>Payments Received<span class="nav-plus" data-cm-create="payment">＋</span></button><button class="nav-item" data-page="credit-notes"><span class="nav-indent"></span>Credit Notes<span class="nav-plus" data-cm-create="credit-note">＋</span></button></div></div>
+      <div class="nav-group purchase-group collapsed" data-nav-group="purchases"><button class="nav-item nav-parent" data-group-toggle="purchases"><span class="nav-chevron">⌄</span><span class="nav-icon">♧</span>Purchases</button><div class="nav-children"><button class="nav-item" data-page="vendors"><span class="nav-indent"></span>Vendors</button><button class="nav-item" data-page="expenses"><span class="nav-indent"></span>Expenses</button><button class="nav-item" data-page="recurring-expenses"><span class="nav-indent"></span>Recurring Expenses<span class="nav-plus" data-create="recurring-expense">＋</span></button><button class="nav-item" data-page="purchase-orders"><span class="nav-indent"></span>Purchase Orders</button><button class="nav-item" data-page="purchase-receives"><span class="nav-indent"></span>Purchase Receives</button><button class="nav-item" data-page="bills"><span class="nav-indent"></span>Bills</button><button class="nav-item" data-page="recurring-bills"><span class="nav-indent"></span>Recurring Bills</button><button class="nav-item" data-page="payments-made"><span class="nav-indent"></span>Payments Made</button><button class="nav-item" data-page="vendor-credits"><span class="nav-indent"></span>Vendor Credits<span class="nav-plus" data-purchase-create="vendor-credit">＋</span></button></div></div>
+      <div class="nav-group"><div class="group-label">MORE</div><button class="nav-item" data-page="banking"><span class="nav-icon">▣</span>Banking</button><div class="nav-group accounts-group collapsed" data-nav-group="accounts"><button class="nav-item nav-parent" data-group-toggle="accounts"><span class="nav-chevron">⌄</span><span class="nav-icon">▤</span>Accounts</button><div class="nav-children"><button class="nav-item" data-page="journal"><span class="nav-indent"></span>Journal</button><button class="nav-item" data-page="chart-accounts"><span class="nav-indent"></span>Chart of Accounts</button></div></div><button class="nav-item disabled"><span class="nav-icon">▥</span>Reports <span class="soon">Soon</span></button></div>
     </nav>
     <button class="collapse">‹ <span>Collapse menu</span></button>
   </aside>
@@ -53,7 +62,10 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><div class="eyebrow">ITEM DETAILS</div><h2 id="modalTitle">New item</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div><form id="itemForm"><div class="form-grid"><label class="wide">Item name <em>*</em><input name="name" required placeholder="e.g. Wireless Mouse"></label><label>SKU<input name="sku" placeholder="Optional code"></label><label>Type<select name="type"><option>Goods</option><option>Service</option></select></label><label>Unit<select name="unit"><option>pcs</option><option>nos</option><option>box</option><option>kg</option><option>set</option><option>hrs</option></select></label><label>HSN / SAC<input name="hsn" placeholder="e.g. 8471"></label><label>Selling price <em>*</em><div class="money-input"><span>₹</span><input name="price" type="number" step="0.01" min="0" value="0" required></div></label><label>GST rate<select name="gst"><option>18</option><option>0</option><option>5</option><option>12</option><option>28</option></select></label><label class="wide check-label"><input type="checkbox" name="track" checked> Track inventory for this item</label><label>Opening stock<input name="stock" type="number" step="0.01" min="0" value="0"></label><label>Reorder level<input name="reorder" type="number" step="0.01" min="0" value="0"></label></div><div class="modal-footer"><span class="required-note"><em>*</em> Required fields</span><button type="button" class="button secondary" id="cancelModal">Cancel</button><button class="button primary" type="submit">Save item</button></div></form></section></div>
+<script src="/custom-view-builder.js"></script>
 <script src="/items-module.js"></script>
+<script src="/packages-module.js"></script>
+<script src="/shipments-module.js"></script>
 <script src="/app.js"></script>
 <script src="/sales.js"></script>
 <script src="/purchases.js"></script>
@@ -78,6 +90,9 @@
 <script src="/recurring-bills-module.js"></script>
 <script src="/recurring-bills-video.js?v=4"></script>
 <script src="/payments-made-video.js?v=1"></script>
-<link rel="stylesheet" href="/vendor-credits-video.css">
 <script src="/vendor-credits-video.js"></script>
+<script src="/email-composer.js"></script>
+<script src="/banking-module.js"></script>
+  <script src="/banking-full.js"></script>
+  <script src="/shared-controls.js"></script>
 </body></html>
