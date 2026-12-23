@@ -16,7 +16,7 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 |---|---|---|---|---|---|---|
 | Organisation / locations / users | UAT-MST-P1 | UAT-MST-P2 | UAT-MST-P3 | UAT-MST-P4 | UAT-MST-P5 | TODO |
 | Customers | UAT-CUS-P1 | UAT-CUS-P2 | UAT-CUS-P3 | UAT-CUS-P4 | UAT-CUS-P5 | PARTIAL (five record scenarios pass; wider form/action kits pending) |
-| Vendors | UAT-VEN-P1 | UAT-VEN-P2 | UAT-VEN-P3 | UAT-VEN-P4 | UAT-VEN-P5 | TODO |
+| Vendors | UAT-VEN-P1 | UAT-VEN-P2 | UAT-VEN-P3 | UAT-VEN-P4 | UAT-VEN-P5 | PARTIAL (five record scenarios pass; broader audit pending) |
 | Items | UAT-ITM-P1 | UAT-ITM-P2 | UAT-ITM-P3 | UAT-ITM-P4 | UAT-ITM-P5 | TODO |
 | Locations / stock adjustments / transfers | UAT-INV-P1 | UAT-INV-P2 | UAT-INV-P3 | UAT-INV-P4 | UAT-INV-P5 | TODO |
 | Quotes | UAT-QTE-P1 | UAT-QTE-P2 | UAT-QTE-P3 | UAT-QTE-P4 | UAT-QTE-P5 | TODO |
@@ -66,3 +66,12 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 - [x] UAT-CUS-P4 Customer marked inactive through detail UI and DB status verified.
 - [x] UAT-CUS-P5 Tamil/Unicode/special-character name persisted; duplicate display-name attempt rejected without a sixth record.
 - [ ] Customer-wide button/field/action, three-viewport, file, role and every-form UAT remains incomplete.
+
+### Vendor five-perspective UI task results
+- [x] UAT-VEN-P1 Registered Tamil Nadu vendor created and edit/reopen values checked.
+- [x] UAT-VEN-P2 Vendor with blank email and Net 30 created.
+- [x] UAT-VEN-P3 Unregistered inter-state vendor without GSTIN created.
+- [x] UAT-VEN-P4 Vendor marked inactive through detail UI and DB status verified.
+- [x] UAT-VEN-P5 Unicode/special-character name persisted; duplicate name blocked by API with five records remaining.
+- [ ] Vendor-wide field/button/file/three-viewport/role audit remains pending.
+

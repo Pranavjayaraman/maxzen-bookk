@@ -25,3 +25,9 @@ Latest `node scripts/run_workflow_tests.cjs`: PASS, 27/27 checks in a fresh `.tm
 PASS for five created customer perspectives; see `docs/UAT_DATA_SHEET.md` and screenshots in `docs/uat_screens/`. The browser script used the real customer form and Save action; shared dropdowns were selected by keyboard. It reopened P1 in Edit and verified the persisted display name, GST treatment, and state label; marked P4 inactive; rejected a duplicate P5 display name; and verified exactly five matching records in UI state and the read-only API check. No browser exceptions. Isolated DB integrity `ok`, foreign-key violations `0`.
 
 This is not a complete Customers UAT pass: all fields, every row/menu button, all file/import/export flows, every viewport and role behavior still need separate checks.
+
+## Vendors P1–P5
+
+PASS for five created vendor perspectives in the same isolated UAT DB. The browser drove the real form/save actions and shared dropdown keyboard selection; vendor P1 was reopened in Edit; P4 was marked inactive; P5 Unicode was saved; and duplicate display-name submission returned the conflict message without creating a sixth record. API/list verification found exactly five. Screenshots are in `docs/uat_screens/vendors_*.png`. No browser exceptions; DB integrity `ok`; FK violations `0`.
+
+This is not a complete Vendor UAT pass: the all-fields/buttons, all file paths, all device widths and role tests have not been completed.
