@@ -13,5 +13,8 @@ Status: Step 0 discovery in progress. No UI-created five-perspective records exi
 ## Module discovery
 The UI shell advertises Home, Items, Inventory (Packages, Shipments), Sales (Customers, Quotes, Retainer Invoices, Sales Orders, Invoices, Recurring Invoices, Delivery Challans, Payments Received, Credit Notes), Purchases (Vendors, Expenses, Recurring Expenses, Purchase Orders, Purchase Receives, Bills, Recurring Bills, Payments Made, Vendor Credits), Banking, Journal, Chart of Accounts, and Settings. Reports is shown as disabled/Soon. Login and role selection are not exposed in the inspected app shell. This does not verify every route's forms/actions; follow-up inventory remains required.
 
+The mapping of existing test evidence to every requested UAT section is in docs/UAT_COVERAGE_MAP.md. Existing API tests give useful lifecycle evidence but do not satisfy the required five UI-created perspectives for any entity.
+
 ## Test baseline
 Latest `node scripts/run_workflow_tests.cjs`: PASS, 27/27 checks in a fresh `.tmp/` SQLite database. UI smoke passed 25 routes. UI crawl passed 25 routes, 581 visible controls, 75 viewport observations, 0 exceptions and 0 failed requests. UI interaction audit attempted 604 controls, with 0 exceptions/failed requests; 17 were network-only and 133 had no observed outcome. Negative workflow tests print expected rejected-action stack traces; investigate against the health requirement. These are baseline regressions only; they do not count as UAT records or as either of the UAT's complete passes.
+
