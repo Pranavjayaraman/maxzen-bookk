@@ -37,3 +37,14 @@ This is not a complete Vendor UAT pass: the all-fields/buttons, all file paths, 
 PASS for five item records in the isolated UAT DB. UI Save created tracked normal goods, low-stock goods, a non-inventory service with HSN/SAC and 0% GST, an inactive item, and a Unicode/long-SKU/high-amount/0.01-stock item. Duplicate SKU submission was rejected and the DB/API count remained five. The service unit initially did not round-trip; it was corrected by selecting `pcs` in the shared dropdown during edit and verifying the saved DB value. Removed the extra Sales/Purchase Account search fields and verified their selects are the sole searchable control. Screenshots and test implementation are committed.
 
 Full item action/import/export/image/viewport/role coverage remains incomplete.
+
+## Latest full isolated regression rerun (2026-12-23)
+
+- `node scripts/run_workflow_tests.cjs`: PASS, 27/27 checks, fresh SQLite DB.
+- Lifecycle S1–S15 passed, including quote acceptance/expiry, SO purchasing shortfall, invoice reminders, expenses, PO receive/bill/payment, vendor credits, GST credit notes, void/reversal, package/shipment, delivery challan returns, recurring invoice catch-up and credit-note reconciliation.
+- Duplicate-record checks, randomized 50-invoice settlement, accountant-core checks, attachment upload/download/delete, and PDF/email smoke passed.
+- UI smoke: 25 routes rendered without JS exceptions. UI crawl: 25 routes, 551 visible controls, 75 viewport observations, 0 exceptions and 0 failed requests.
+- UI interaction audit: 560 attempts; 395 visible controls; 18 network-only; 139 no observed outcome; 0 exceptions and 0 failed requests. Native dropdown options checked: 0. These findings mean the audit did not establish every action/dropdown outcome.
+- Expected invalid-transition API requests still print error stack traces to stderr, although their expected 4xx outcomes pass assertions.
+
+This rerun is broad regression evidence and is not a substitute for the requested 5 UI-created records per entity or the two complete fresh-database UAT passes. The detailed required-coverage gaps remain open.

@@ -85,3 +85,9 @@ Each listed entity has P1 Normal, P2 Stuck, P3 Tax/party variation, P4 Reverse/e
 - [x] Duplicate SKU submit rejected without a sixth UAT item.
 - [x] Removed duplicate Sales/Purchase account search inputs; verified each account now uses one shared searchable select.
 - [ ] Items-wide buttons/filters/import/export/image upload/all viewports/role permissions remain pending.
+
+### Latest regression evidence
+- [x] Fresh full suite 27/27 passed, including S1–S15 and accountant/PDF/email/file/duplicate/randomized checks.
+- [x] UI smoke/crawl: 25 routes, 551 controls, 75 viewport observations, zero exceptions/failed requests.
+- [ ] Interaction audit still has 139 controls with no observed outcome; zero native dropdown options were tested.
+- [ ] Packages/Shipments have passing lifecycle API regression scenario S11, but their five UI-created perspective records and action audits are pending.

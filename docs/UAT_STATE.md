@@ -19,3 +19,5 @@ Commands:
 
 
 
+
+Latest full isolated regression rerun on 2026-12-23 passed 27/27. UI crawl inspected 25 routes and 551 visible controls across 75 viewport observations with no exceptions or failed requests. Interaction audit attempted 560 controls and reported 139 with no observed outcome; it checked zero native dropdown options. Remaining all-entity UAT requirements are still open. Next active area: inventory packages/shipments; lifecycle API scenario S11 passes in the isolated suite, but the UI-created five-perspective requirement for Packages and Shipments remains incomplete.
